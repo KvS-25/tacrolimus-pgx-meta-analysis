@@ -1,7 +1,24 @@
 # Copy to config/config.yaml and edit. Paths are relative to the repo root.
 workbook: test_data/example_workbook.xlsx   # your data workbook (.xlsx)
-sheet: Meta_Data_Extraction                 # sheet that holds one row per genotype group x timepoint
-output_dir: results                         # created if missing; main/ and sensitivity/ go inside
+sheet: Meta_Data_Extraction                 # sheet holding one row per genotype group x timepoint
+output_dir: results                         # created if missing; one folder per run goes inside
 seed: 20260913
-run_combined_model: false                  # leave false: multi-gene evidence is narrative only (see docs/deviations.md)
+
+# Which outcome scale enters the models.
+#   C0D   dose-adjusted trough only (the primary analysis)
+#   C0    raw trough only, for the rows where C0/D was not usable (reported separately)
+#   mixed C0/D where usable, else C0 (reproduces the superseded v1 behaviour)
+outcome_mode: C0D
+
+# Rows whose summary statistics are medians.
+#   asis    carried as if mean/SD
+#   exclude dropped
+#   convert Wan (2014) SD and Luo (2018) mean where Q1 and Q3 are recoverable
+mediqr_mode: asis
+
+# Dispersion column holding a standard error rather than a standard deviation.
+#   convert  SD = SE x sqrt(n)
+#   asis     left as reported
+sem_mode: convert
+
 manual_exclude: []                          # Study IDs to drop, e.g. ["Smith_2021_CYP3A5_Kidney"]

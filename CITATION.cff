@@ -2,17 +2,14 @@ cff-version: 1.2.0
 message: "If you use this pipeline, please cite it as below."
 title: "tacrolimus-pgx-meta-analysis: R pipeline for a CYP3A4/CYP3A5/ABCB1 tacrolimus pharmacogenetics meta-analysis"
 type: software
-version: 1.1.0
-date-released: 2026-10-28
+version: 2.0.0
+date-released: 2026-12-28
 license: MIT
 authors:
   - family-names: Singh
     given-names: Karanveer
     email: kvs.ms.2512@gmail.com
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.23726874
-    description: Version DOI for release v1.1.0
   - type: doi
     value: 10.5281/zenodo.23726873
     description: Concept DOI for all versions, always resolves to the latest archived version
