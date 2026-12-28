@@ -91,6 +91,12 @@ Rscript test_data/make_example_data.R
 
 ---
 
+## The published data
+
+[`aggregate_data/`](aggregate_data/) holds the data behind the published estimates: the 572 rows that entered the primary models with their group means, standard deviations and genotype-group sizes, the within-study contrasts derived from them, the allelic slopes, and the results tables. It is aggregate data from published papers only. Every number in the manuscript can be recomputed from these files without the full extraction workbook; `aggregate_data/README.md` shows how.
+
+---
+
 ## Using your own data
 
 1. Put your workbook anywhere (it is gitignored if you place it in `data/`).
@@ -181,7 +187,7 @@ It is a **retrospective** registration. It was written after searching, screenin
 - ABCB1 models are not adjusted for CYP3A5 genotype.
 - Combined multi-gene evidence is handled narratively: joint-genotype cells are rarely reported with a mean and a standard deviation, so no pooled combined model is fitted.
 - Small strata (fewer than about six studies) give unreliable robust intervals, and no prediction interval is reported below five studies. Treat them as indicative.
-- The extraction workbook itself is not distributed. The synthetic example data stands in for it so the pipeline can be run and inspected.
+- The full extraction workbook is not distributed. The analysis-ready aggregate data behind every published estimate is in [`aggregate_data/`](aggregate_data/), and the synthetic example workbook stands in for the full extraction so the pipeline can be run end to end.
 
 ---
 
